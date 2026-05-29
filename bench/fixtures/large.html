@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head><title>Fixture: Large Page (500 elements)</title></head>
+<body>
+<script>
+// Generate 500 interactive elements for the extraction benchmark.
+(function() {
+  var types = ['button', 'a', 'input', 'select'];
+  var frag = document.createDocumentFragment();
+  for (var i = 0; i < 500; i++) {
+    var type = types[i % 4];
+    var el;
+    if (type === 'a') {
+      el = document.createElement('a');
+      el.href = '/item/' + i;
+      el.textContent = 'Link ' + i;
+    } else if (type === 'input') {
+      el = document.createElement('input');
+      el.placeholder = 'Input ' + i;
+    } else if (type === 'select') {
+      el = document.createElement('select');
+      var opt = document.createElement('option');
+      opt.textContent = 'Option ' + i;
+      el.appendChild(opt);
+    } else {
+      el = document.createElement('button');
+      el.textContent = 'Button ' + i;
+      el.id = 'btn-' + i;
+    }
+    el.style.display = 'block';
+    el.style.margin = '2px';
+    frag.appendChild(el);
+  }
+  document.body.appendChild(frag);
+})();
+</script>
+</body>
+</html>
